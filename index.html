@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xAudioVice</title>
+<meta name="description" content="IEM rankings pooled from trusted reviewers, real used prices, deals and EQ. Hear the difference. Pay the right price.">
+<meta name="theme-color" content="#0E0C0B">
+<meta property="og:title" content="0xAudioVice">
+<meta property="og:description" content="Data to feed your Audio Vice. Hear the difference. Pay the right price.">
+<meta property="og:image" content="https://0xaudiovice.com/og.png">
+<meta property="og:url" content="https://0xaudiovice.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0C0B; --bg2:#171412; --line:#2A2522; --grid:#1E1A18;
+  --ink:#F5F1EA; --muted:#B7AFA5; --dim:#8A8178;
+  --orange:#FF8A3D; --orange-ink:#14110F;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --serif:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-family:var(--sans);display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:-.02em;line-height:1}
+.logo .tile{background:var(--orange);color:var(--orange-ink);border-radius:6px;padding:5px 7px 6px;font-size:20px}
+.logo .word{font-size:22px}
+.logo .vice{color:var(--orange)}
+@media(max-width:420px){header nav{display:none}}
+header nav a{font:500 13px/1 var(--mono);color:var(--muted);text-decoration:none;letter-spacing:.04em}
+header nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:72px 0 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:22px}
+h1{font:300 clamp(40px,9vw,76px)/1.04 var(--serif);letter-spacing:-.02em;max-width:12ch}
+.sub{margin-top:20px;font-size:clamp(17px,2.6vw,20px);color:var(--muted);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:5px;font:600 15px/1 var(--sans);text-decoration:none}
+.btn.primary{background:var(--orange);color:var(--orange-ink)}
+.btn.primary:hover{background:#FF9C5A}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--dim)}
+.fr{display:block;width:100%;height:auto;margin-top:56px}
+.fr path{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fr .ref{stroke:var(--dim);stroke-width:1.5;stroke-dasharray:4 6;opacity:.6}
+.fr-legend{display:flex;gap:18px;font:400 11px/1 var(--mono);color:var(--dim);letter-spacing:.06em;padding:0 0 18px}
+.fr-legend i{display:inline-block;width:18px;height:2px;background:var(--orange);vertical-align:middle;margin-right:6px}
+.fr-legend i.d{background:none;border-top:2px dashed var(--dim)}
+
+/* features */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+.f{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:4px 12px}
+.f .n{font:500 13px/1.6 var(--mono);color:var(--orange)}
+.f h3{font:600 19px/1.3 var(--sans);letter-spacing:-.01em}
+.f p{grid-column:2;color:var(--muted);font-size:15.5px;max-width:42ch}
+@media(min-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr);column-gap:48px;border-top:0}
+  .f{border-top:1px solid var(--line);border-bottom:0}
+}
+
+/* status */
+.status{display:grid;gap:28px}
+.status p.big{font:300 clamp(26px,4.4vw,38px)/1.2 var(--serif);max-width:24ch}
+.status p.small{color:var(--muted);max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stats div{padding:18px 14px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font:500 clamp(20px,4vw,28px)/1 var(--mono);color:var(--ink)}
+.stats span{display:block;margin-top:8px;font:400 11px/1.3 var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+
+/* follow */
+.social{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.social{grid-template-columns:repeat(4,1fr)}}
+.social a{display:flex;flex-direction:column;gap:6px;padding:16px;min-height:72px;border:1px solid var(--line);border-radius:6px;text-decoration:none;background:var(--bg2)}
+.social a:hover{border-color:var(--orange)}
+.social b{font:600 15px/1 var(--sans)}
+.social span{font:400 12px/1 var(--mono);color:var(--dim)}
+
+footer{padding:40px 0 56px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;color:var(--dim);font:400 13px/1.5 var(--mono)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--orange)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/" aria-label="0xAudioVice home"><span class="tile">0x</span><span class="word">AUDIO<span class="vice">VICE</span></span></a>
+      <nav><a href="mailto:hello@0xaudiovice.com">hello@0xaudiovice.com</a></nav>
+    </header>
+    <div style="padding-top:40px">
+      <p class="eyebrow">IEMs and headphones, by the numbers</p>
+      <h1>Data to feed your Audio Vice.</h1>
+      <p class="sub">Hear the difference. Pay the right price.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:hello@0xaudiovice.com?subject=Early%20access">Get early access</a>
+        <a class="btn ghost" href="#follow">Follow along</a>
+      </div>
+    </div>
+  </div>
+  <svg class="fr" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+    <path class="ref" d="M0 92 C120 92 220 96 320 104 S520 112 640 110 S760 84 820 70 S900 66 960 82 S1080 112 1200 128"/>
+    <path d="M0 84 C110 84 180 86 260 96 S380 112 470 116 S620 118 700 114 S760 70 820 58 S920 62 960 90 S1020 104 1060 92 S1120 108 1200 138"/>
+  </svg>
+  <div class="wrap"><div class="fr-legend"><span><i></i>your IEM</span><span><i class="d"></i>target</span></div></div>
+</div>
+
+<main>
+  <section id="what">
+    <div class="wrap">
+      <h2>What it is</h2>
+      <div class="grid">
+        <div class="f"><span class="n">01</span><h3>One ranking, many ears</h3><p>IEM rankings pooled from the reviewers worth listening to, weighted and blended into a single AudioVice score.</p></div>
+        <div class="f"><span class="n">02</span><h3>Real used prices</h3><p>What IEMs actually sell for on the used market, tracked over time, so you know fair value before you buy.</p></div>
+        <div class="f"><span class="n">03</span><h3>Deals worth your time</h3><p>Listings priced under fair value, surfaced the moment they show up.</p></div>
+        <div class="f"><span class="n">04</span><h3>EQ that closes the gap</h3><p>Match a budget set to the sound of a flagship with frequency response data and PEQ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap status">
+      <p class="big">Whether it is your first IEM or your fifteenth, make the next one count.</p>
+      <p class="small">The ranking, price tracker and deal feed are running in private today. The public app and site are on the way. Get on the list and you will hear first.</p>
+      <div class="cta" style="margin-top:0"><a class="btn primary" href="mailto:hello@0xaudiovice.com?subject=Early%20access">Get early access</a></div>
+    </div>
+  </section>
+
+  <section id="follow">
+    <div class="wrap">
+      <h2>Follow 0xaudiovice</h2>
+      <div class="social">
+        <a href="https://x.com/0xaudiovice" rel="me noopener"><b>X</b><span>@0xaudiovice</span></a>
+        <a href="https://www.instagram.com/0xaudiovice" rel="me noopener"><b>Instagram</b><span>@0xaudiovice</span></a>
+        <!-- add YouTube, TikTok, Bluesky once claimed -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <a class="logo" href="/" aria-label="0xAudioVice"><span class="tile" style="font-size:14px;padding:4px 5px 5px">0x</span><span class="word" style="font-size:15px">AUDIO<span class="vice">VICE</span></span></a>
+    <a href="mailto:hello@0xaudiovice.com">hello@0xaudiovice.com</a>
+    <span>&copy; 2026 0xAudioVice</span>
+  </footer>
+</div>
+
+</body>
+</html>
