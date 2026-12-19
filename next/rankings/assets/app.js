@@ -1020,9 +1020,9 @@ function rowsHtml(q){const L=list(q,'all');
 function ladderInfo(r){return r&&r.band?{L:[],pos:r.band[0],n:r.band[1]}:null}
 function ladderHtml(){return''}
 function bandText(r){if(!r.band)return r.msrp_band?'Price band · '+r.msrp_band:'No price band';return r.band[1]===1?`Only model · ${r.msrp_band||''}`:`#${r.band[0]} of ${r.band[1]}${r.msrp_band?' · '+r.msrp_band:''}`}
-function bandHtml(r){if(!r.band)return r.msrp_band?`<span class="muted" data-tip="Price band from the new price">${r.msrp_band}</span>`:'<span class="muted">No price band</span>';const tip=`Ranked #${r.band[0]} of the ${r.band[1]} ranked models at about the same price.`;
+function bandHtml(r){if(!r.band)return r.msrp_band?`<span class="muted" data-tip="Price band from the new price">${r.msrp_band}</span>`:'<span class="muted">No price band</span>';const tip=`Ranked #${r.band[0]} of the ${r.band[1]} ranked models in the ${r.msrp_band} MSRP band.`;
  return `<span data-tip="${tt(tip)}">${r.band[1]===1?'<span class="rkor">Only model</span>':`<span class="rkor">#${r.band[0]} of ${r.band[1]}</span>`}${r.msrp_band?` <span class="muted">· ${r.msrp_band}</span>`:''}</span>`}
-function cardMeta(r){const p=[];if(r.new_price)p.push('MSRP '+fm(r.new_price));if(r.band)p.push(r.band[1]===1?'Only model at this price':`#${r.band[0]} of ${r.band[1]} at this price`);return `<span class="tc-meta">${p.join(' · ')}</span>`}
+function cardMeta(r){const p=[];if(r.new_price)p.push('MSRP '+fm(r.new_price));if(r.band)p.push(r.band[1]===1?'Only model in its band':`#${r.band[0]} of ${r.band[1]} in its band`);return `<span class="tc-meta">${p.join(' · ')}</span>`}
 function tcVal(r){const chip=tierChip(r.tier);return `<div class="tc-val"><span class="cap">Fair used value</span><div class="tc-vrow"><b class="num">${lockV()}</b>${chip?`<span class="tc-vtier">${chip}</span>`:''}</div>${cardMeta(r)}</div>`}
 function cardPeq(){return''}
 function reviewersHtml(){return''}
