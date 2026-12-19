@@ -155,9 +155,9 @@ body.rl .chips button{border-radius:8px}
 body.rl .note,body.rl .empty{color:var(--muted)}
 #tip{position:fixed;z-index:80;max-width:260px;padding:8px 10px;border-radius:4px;background:#14110F;color:#F5F1EA;font:400 13px/1.35 var(--sans);box-shadow:0 0 0 1px #3A332D,0 8px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .1s,transform .1s}
 #tip.on{opacity:1;transform:none}
-#pv{position:fixed;z-index:70;width:300px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .16s,transform .16s;filter:drop-shadow(0 16px 30px rgba(20,17,15,.32));overflow:hidden;border-radius:8px}
+#pv{position:fixed;z-index:70;width:340px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .16s,transform .16s;filter:drop-shadow(0 16px 30px rgba(20,17,15,.32));overflow:hidden;border-radius:8px}
 #pv.on{opacity:1;transform:none}
-#pv .ic{padding:12px;border:2px solid #E0A23A}#pv .ic .ph{aspect-ratio:auto;height:84px}#pv .ic .bm b{font-size:24px}#pv .ic .big{font-size:38px}#pv .ic .ac{display:none}
+#pv .ic{border:2px solid #E0A23A}#pv .ic .ph{aspect-ratio:4/3}#pv .ic .ac{display:none}
 @media (prefers-reduced-motion:reduce){#tip,#pv{transition:none}}
 @media(max-width:860px){
  .thd{display:none}
@@ -1724,8 +1724,8 @@ document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.clos
 const pv=document.createElement('div');pv.id='pv';pv.setAttribute('aria-hidden','true');document.body.appendChild(pv);let pvRow=null,mx=0,pvT=null;
 function hidePv(){clearTimeout(pvT);pv.classList.remove('on');pvRow=null;}
 function showPv(row){if(row.classList.contains('open'))return;const c=row.querySelector('.ic');if(!c)return;pv.innerHTML='';const k=c.cloneNode(true);k.querySelectorAll('img').forEach(i=>{i.loading='eager';i.addEventListener('error',()=>i.parentNode.classList.add('none'));});pv.appendChild(k);pvRow=row;pv.style.maxHeight='';
-const rr=row.getBoundingClientRect(),w=300,h=pv.offsetHeight||300,gap=8,below=innerHeight-rr.bottom-2*gap,above=rr.top-64-gap;let x=Math.max(8,Math.min(innerWidth-w-8,mx-w/2)),y;
-if(below>=h)y=rr.bottom+gap;else if(above>=h)y=rr.top-gap-h;else if(below>=above){y=rr.bottom+gap;pv.style.maxHeight=Math.max(120,below)+'px';}else{const hh=Math.max(120,above);pv.style.maxHeight=hh+'px';y=rr.top-gap-hh;}
+const rr=row.getBoundingClientRect(),w=340,h=pv.offsetHeight||300,gap=8,below=innerHeight-rr.bottom-2*gap,above=rr.top-64-gap;let x=Math.max(8,Math.min(innerWidth-w-8,mx-w/2)),y;
+if(below>=h)y=rr.bottom+gap;else if(above>=h)y=rr.top-gap-h;else{y=Math.max(8,Math.min(innerHeight-h-8,rr.top+rr.height/2-h/2));x=mx+24+w<innerWidth-8?mx+24:Math.max(8,mx-24-w);}
 pv.style.left=x+'px';pv.style.top=y+'px';pv.classList.add('on');}
 document.addEventListener('mousemove',e=>{mx=e.clientX;},{passive:true});
 document.addEventListener('mouseover',e=>{if(!HOVER)return;const rb=e.target.closest&&e.target.closest('.rb');const row=rb&&rb.parentNode;if(!row){if(pvRow)hidePv();return;}if(row===pvRow)return;hidePv();pvT=setTimeout(()=>showPv(row),300);});
