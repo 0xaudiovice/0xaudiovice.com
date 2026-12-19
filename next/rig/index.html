@@ -194,6 +194,7 @@ function results() {
 
 function render() {
   const all = items();
+  $("save").hidden = !!user; $("acct").hidden = !user;
   $("status").textContent = user ? `Saved to your account. ${all.length} item${all.length === 1 ? "" : "s"}.` : (all.length ? `${all.length} picked. Sign in below to keep them.` : "Pick what you own. Sign in to keep it on any device.");
   if (!all.length) { $("list").innerHTML = '<p class="empty">Nothing here yet. Search on the left and tap + on what you own.</p>'; return; }
   $("list").innerHTML = ["iem", "dac_amp", "headphone"].map(k => {
@@ -207,7 +208,6 @@ function render() {
       return `<div class="item">${rk}<span><b>${esc(name)}</b></span>${tier}<button class="x" type="button" data-k="${esc(i.id ?? name)}" data-c="${k}" aria-label="Remove ${esc(name)}">&#215;</button><span class="st">${st}</span></div>`;
     }).join("");
   }).join("");
-  $("save").hidden = !!user; $("acct").hidden = !user;
 }
 
 async function add(entry) {
