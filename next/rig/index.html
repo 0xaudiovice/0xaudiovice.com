@@ -164,6 +164,7 @@ input:focus{outline:none;border-color:var(--orange)}
 const SB_URL = "https://fivwyoqmgbfggdkmiubt.supabase.co";
 const SB_KEY = "sb_publishable_a20h9KQLKMk7SWHE6TaZPw_7QyjBd9H";
 const BASE = "/next/";
+const AUTH_ERR = new URLSearchParams(location.hash.slice(1)).get("error_description") || new URLSearchParams(location.search).get("error_description");
 const sb = supabase.createClient(SB_URL, SB_KEY);
 const $ = id => document.getElementById(id);
 const LOCK = '<span class="lock" aria-label="Fair used price locked"><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="8" rx="2"/><path d="M3 6V4a3 3 0 0 1 6 0v2"/></svg>$&#8226;&#8226;&#8226;</span>';
@@ -276,6 +277,7 @@ async function onUser(u) {
 sb.auth.onAuthStateChange((ev, s) => { setTimeout(() => onUser(s ? s.user : null), 0); });
 fetch(BASE + "data/catalog.json").then(r => r.json()).then(d => { cat = d; const want = new URLSearchParams(location.search).get("add"); if (want) { const c = info(want); history.replaceState(null, "", location.pathname); if (c && !has(c.name, c.category)) { cur = c.category; add({ category: c.category, catalog_name: c.name }); } } render(); results(); }).catch(() => { $("res").innerHTML = '<li class="empty">Could not load the list. Refresh to try again.</li>'; });
 render();
+if (AUTH_ERR) { $("msg").textContent = "That link did not work (" + AUTH_ERR.replace(/\+/g, " ") + "). Send yourself a new one and use the newest email."; history.replaceState(null, "", location.pathname); }
 }
 </script>
 </body>
