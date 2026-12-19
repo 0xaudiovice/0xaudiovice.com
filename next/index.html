@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"],wait_for_update:500});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('av_consent')==='granted')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}gtag('js',new Date());</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7ZP43L7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"],wait_for_update:500});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('av_consent')==='granted')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}gtag('js',new Date());gtag('config',"G-4BTGPPTB9F");</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4BTGPPTB9F"></script>
 <link rel="canonical" href="https://0xaudiovice.com/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://*.googletagmanager.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -205,6 +205,8 @@ footer a:hover{color:var(--orange)}
 .card{text-decoration:none;color:inherit}.card:hover{border-color:var(--orange)}
 .lock{display:inline-flex;align-items:center;gap:5px;font:600 13px/1 var(--mono);color:var(--ink);white-space:nowrap}.lock svg{width:11px;height:13px}.lock rect{fill:var(--orange)}.lock path{fill:none;stroke:var(--orange);stroke-width:1.6}
 .seeall{display:inline-flex;align-items:center;min-height:44px;color:var(--orange);font-weight:600;text-decoration:none}
+.sharejoin{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;padding:0 14px;border:1px solid var(--orange);border-radius:8px;background:none;color:var(--orange);font:600 14px var(--sans);cursor:pointer}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#F5F1EA;color:#14110F;padding:10px 16px;border-radius:8px;font:600 14px sans-serif;z-index:60}
 </style>
 </head>
 <body>
@@ -246,7 +248,7 @@ footer a:hover{color:var(--orange)}
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn primary" type="submit">Notify me</button>
         </form>
-        <p class="done">You are on the list.<span class="small">While you wait, follow along on <a href="https://x.com/0xaudiovice" target="_blank" rel="noopener me">X</a>, <a href="https://www.instagram.com/0xaudiovice" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.youtube.com/@0xaudiovice" target="_blank" rel="noopener me">YouTube</a> and <a href="https://www.tiktok.com/@0xaudiovice" target="_blank" rel="noopener me">TikTok</a>.</span></p>
+        <p class="done">You are on the list. <button type="button" class="sharejoin" data-share="/next/" data-title="0xAudioVice: our own IEM ranking, free to browse" data-campaign="signup" data-id="home">Share with a friend</button><span class="small">While you wait, follow along on <a href="https://x.com/0xaudiovice" target="_blank" rel="noopener me">X</a>, <a href="https://www.instagram.com/0xaudiovice" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.youtube.com/@0xaudiovice" target="_blank" rel="noopener me">YouTube</a> and <a href="https://www.tiktok.com/@0xaudiovice" target="_blank" rel="noopener me">TikTok</a>.</span></p>
       </div>
     </div>
   </div>
@@ -332,7 +334,7 @@ document.getElementById("joinForm").addEventListener("submit", function (e) {
   var hint = document.getElementById("wantHint");
   if (!f.querySelector("input[name=want]:checked")) { hint.style.display = "block"; return; }
   hint.style.display = "none";
-  var done = function () { document.getElementById("join").classList.add("sent"); };
+  var done = function () { document.getElementById("join").classList.add("sent"); if (window.gtag) gtag("event", "generate_lead", { method: "early_access" }); };
   if (!FORM.action) { done(); return; }
   var d = new URLSearchParams();
   d.append(FORM.email, em);
@@ -368,6 +370,10 @@ document.querySelectorAll(".arrows button").forEach(function (b) {
 if(c||!/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz))return;var b=document.getElementById('cmp');b.hidden=false;
 function set(v){try{localStorage.setItem('av_consent',v)}catch(e){}var g=v==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});b.hidden=true;}
 document.getElementById('cmpY').addEventListener('click',function(){set('granted')});document.getElementById('cmpN').addEventListener('click',function(){set('denied')});})();</script>
-<script>document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.hostname&&u.hostname!==location.hostname&&/^https?:$/.test(u.protocol)&&window.gtag)gtag('event','click',{link_url:u.href,link_domain:u.hostname,outbound:true});}catch(e){}},true);</script>
+<script>document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.hostname&&u.hostname!==location.hostname&&/^https?:$/.test(u.protocol)&&window.gtag)gtag('event','click_outbound',{link_url:u.href,link_domain:u.hostname});}catch(e){}},true);</script>
+<script>(function(){function toast(m){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2200);}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-share]');if(!b)return;ev.preventDefault();var u=new URL(b.dataset.share||'/',location.origin);u.searchParams.set('utm_source','share');u.searchParams.set('utm_medium','referral');u.searchParams.set('utm_campaign',b.dataset.campaign||'share');var url=u.href,title=b.dataset.title||document.title;
+function done(m){if(window.gtag)gtag('event','share',{method:m,content_type:b.dataset.campaign||'page',item_id:b.dataset.id||location.pathname});}
+if(navigator.share){navigator.share({title:title,url:url}).then(function(){done('native')}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast('Link copied');done('copy');},function(){prompt('Copy this link',url);});}else{prompt('Copy this link',url);done('prompt');}},false);})();</script>
 </body>
 </html>
