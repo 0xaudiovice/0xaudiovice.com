@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"],wait_for_update:500});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('av_consent')==='granted')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}gtag('js',new Date());gtag('config',"G-4BTGPPTB9F");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"],wait_for_update:500});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('av_consent')==='granted')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}gtag('js',new Date());gtag('config',"G-4BTGPPTB9F");function track(n,p){gtag('event',n,p||{});}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4BTGPPTB9F"></script>
 <link rel="canonical" href="https://0xaudiovice.com/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://*.googletagmanager.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
@@ -205,8 +205,6 @@ footer a:hover{color:var(--orange)}
 .card{text-decoration:none;color:inherit}.card:hover{border-color:var(--orange)}
 .lock{display:inline-flex;align-items:center;gap:5px;font:600 13px/1 var(--mono);color:var(--ink);white-space:nowrap}.lock svg{width:11px;height:13px}.lock rect{fill:var(--orange)}.lock path{fill:none;stroke:var(--orange);stroke-width:1.6}
 .seeall{display:inline-flex;align-items:center;min-height:44px;color:var(--orange);font-weight:600;text-decoration:none}
-.sharejoin{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;padding:0 14px;border:1px solid var(--orange);border-radius:8px;background:none;color:var(--orange);font:600 14px var(--sans);cursor:pointer}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#F5F1EA;color:#14110F;padding:10px 16px;border-radius:8px;font:600 14px sans-serif;z-index:60}
 </style>
 </head>
 <body>
@@ -248,7 +246,7 @@ footer a:hover{color:var(--orange)}
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn primary" type="submit">Notify me</button>
         </form>
-        <p class="done">You are on the list. <button type="button" class="sharejoin" data-share="/next/" data-title="0xAudioVice: our own IEM ranking, free to browse" data-campaign="signup" data-id="home">Share with a friend</button><span class="small">While you wait, follow along on <a href="https://x.com/0xaudiovice" target="_blank" rel="noopener me">X</a>, <a href="https://www.instagram.com/0xaudiovice" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.youtube.com/@0xaudiovice" target="_blank" rel="noopener me">YouTube</a> and <a href="https://www.tiktok.com/@0xaudiovice" target="_blank" rel="noopener me">TikTok</a>.</span></p>
+        <p class="done">You are on the list.<span class="small">While you wait, follow along on <a href="https://x.com/0xaudiovice" target="_blank" rel="noopener me">X</a>, <a href="https://www.instagram.com/0xaudiovice" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.youtube.com/@0xaudiovice" target="_blank" rel="noopener me">YouTube</a> and <a href="https://www.tiktok.com/@0xaudiovice" target="_blank" rel="noopener me">TikTok</a>.</span><span class="small">Know someone who overpays for IEMs? <a href="#" id="shareLink">Share 0xAudioVice</a><span id="shareMsg" aria-live="polite"></span></span></p>
       </div>
     </div>
   </div>
@@ -334,7 +332,8 @@ document.getElementById("joinForm").addEventListener("submit", function (e) {
   var hint = document.getElementById("wantHint");
   if (!f.querySelector("input[name=want]:checked")) { hint.style.display = "block"; return; }
   hint.style.display = "none";
-  var done = function () { document.getElementById("join").classList.add("sent"); if (window.gtag) gtag("event", "generate_lead", { method: "early_access" }); };
+  var done = function () { document.getElementById("join").classList.add("sent"); };
+  track("sign_up", { method: "early_access", want: Array.prototype.map.call(f.querySelectorAll("input[name=want]:checked"), function (c) { return c.value; }).join(",") });
   if (!FORM.action) { done(); return; }
   var d = new URLSearchParams();
   d.append(FORM.email, em);
@@ -342,6 +341,17 @@ document.getElementById("joinForm").addEventListener("submit", function (e) {
   if (f.owned.value.trim()) d.append(FORM.owned, f.owned.value.trim());
   fetch(FORM.action, { method: "POST", mode: "no-cors", body: d }).then(done, done);
 });
+(function () {
+  var b = document.getElementById("shareLink"), msg = document.getElementById("shareMsg");
+  if (!b) return;
+  b.addEventListener("click", function (e) {
+    e.preventDefault();
+    var url = "https://0xaudiovice.com/?utm_source=referral&utm_medium=share&utm_campaign=early_access";
+    var data = { title: "0xAudioVice", text: "IEM rankings, real used prices and EQ. Hear the difference. Pay the right price.", url: url };
+    if (navigator.share) { navigator.share(data).then(function () { track("share", { method: "native", content_type: "site" }); }, function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { msg.textContent = " Link copied."; track("share", { method: "copy", content_type: "site" }); }); }
+  });
+})();
 document.querySelectorAll(".arrows button").forEach(function (b) {
   b.addEventListener("click", function () { var r = document.getElementById("rail"); r.scrollBy({ left: b.dataset.d * r.clientWidth * 0.8, behavior: "smooth" }); });
 });
