@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Privacy | 0xAudioVice</title>
+<meta name="description" content="What 0xAudioVice stores, why, and how to delete it.">
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--bg:#0E0C0B;--bg2:#171412;--line:#2A2522;--ink:#F5F1EA;--muted:#B7AFA5;--dim:#8A8178;--orange:#FF8A3D;
+--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header.site{max-width:1160px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:-.02em;line-height:1}
+.logo .tile{background:var(--orange);color:#14110F;border-radius:6px;padding:5px 7px 6px;font-size:20px}
+.logo .word{font-size:22px}.logo .vice{color:var(--orange)}
+nav.main{flex:1;display:flex;gap:4px}
+nav.main a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500}
+nav.main a[aria-current]{color:var(--ink);background:var(--bg2)}
+.icons{display:flex;gap:2px}
+.icons a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;color:var(--muted)}
+.icons a:hover{color:var(--orange)}
+.icons svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icons svg .fill{fill:currentColor;stroke:none}
+@media(max-width:560px){.icons{display:none}.logo .word{font-size:18px}.logo .tile{font-size:16px}}
+.intro{padding:44px 0 20px}
+h1{font:300 clamp(38px,7vw,58px)/1.04 var(--serif);letter-spacing:-.015em}
+.intro p{margin-top:14px;color:var(--muted);font-size:17px;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0}
+.tools input{flex:1 1 240px;max-width:340px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font:16px var(--sans)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chips button{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#14110F;border-color:var(--ink)}
+.th,.row>button{display:grid;grid-template-columns:56px 60px minmax(0,1fr) 160px 170px 90px;gap:14px;align-items:center}
+.th{padding:10px 12px;color:var(--dim);font:500 12px/1 var(--mono);border-bottom:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row>button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:12px;min-height:64px;cursor:pointer;font:inherit}
+.row>button:hover,.row.open{background:var(--bg2)}
+.rk{font:300 30px/1 var(--serif)}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:42px;height:30px;border-radius:4px;font:800 15px/1 var(--sans);color:#14110F}
+.t-sp{background:#E6B422}.t-s{background:#C2410C;color:#FFF4EC}.t-a{background:#0A7570;color:#EFFFFD}.t-b{background:#3B6E8F;color:#F2F8FC}.t-c{background:#6B7280;color:#FFFFFF}.t-d{background:#D8D4CE}
+.nm small{display:block;color:var(--muted);font-size:13px}.nm b{display:block;font-weight:600;font-size:18px;line-height:1.25}
+.cell{color:var(--muted);font-size:14px}
+.lock{display:inline-flex;align-items:center;gap:5px;font:600 14px/1 var(--mono);color:var(--ink);white-space:nowrap}
+.lock svg{width:11px;height:13px}.lock rect{fill:var(--orange)}.lock path{fill:none;stroke:var(--orange);stroke-width:1.6}
+.detail{display:none;padding:4px 12px 20px 142px;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.row.open .detail{display:flex}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;flex:1 1 280px}
+.detail dt{color:var(--dim)}.detail dd{color:var(--ink)}
+.detail dd a{color:var(--orange)}
+.acts{display:flex;flex-direction:column;gap:8px;flex:0 0 220px}
+.acts a{padding:12px 14px;border-radius:8px;text-align:center;text-decoration:none;font-weight:600}
+.acts .p{background:var(--orange);color:#14110F}.acts .g{border:1px solid var(--line)}
+.soon{font:500 11px/1 var(--mono);border:1px solid var(--line);border-radius:4px;padding:3px 5px;margin-left:6px;color:var(--dim)}
+.empty{padding:28px 12px;color:var(--muted);display:none}
+.note{padding:22px 0 48px;color:var(--dim);font-size:13px;max-width:70ch}
+footer.site{max-width:1160px;margin:0 auto;padding:28px 20px 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;color:var(--dim);font:400 13px/1.5 var(--mono)}
+footer.site a{color:var(--muted);text-decoration:none}
+@media(max-width:860px){
+ .th{display:none}
+ .row>button{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"r n t" "r m f";row-gap:4px}
+ .row>button .rk{grid-area:r;text-align:center}.row>button .tier{grid-area:t}.row>button .nm{grid-area:n}
+ .row>button .c-band{grid-area:m;font-size:12px}.row>button .c-graph{display:none}.row>button .c-fv{grid-area:f;justify-self:end}
+ .detail{padding:4px 12px 18px 12px}.acts{flex:1 1 100%}
+}
+</style>
+<style>
+.doc{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+.doc h1{font:400 clamp(40px,6vw,64px)/1.05 var(--serif);margin:0 0 8px}
+.doc .upd{color:var(--dim);font:400 13px/1.5 var(--mono);margin:0 0 36px}
+.doc h2{font:600 20px/1.3 var(--sans);margin:36px 0 10px}
+.doc p,.doc li{color:var(--muted);font-size:16px;line-height:1.65}
+.doc ul{padding-left:20px;margin:0 0 16px}
+.doc a{color:var(--orange)}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="/next/" aria-label="0xAudioVice home"><span class="tile">0x</span><span class="word">AUDIO<span class="vice">VICE</span></span></a>
+  <nav class="main" aria-label="Main"><a href="/next/rankings/">Rankings</a><a href="/next/rig/">My rig</a></nav>
+  <nav class="icons" aria-label="0xaudiovice on social">
+        <a href="https://x.com/0xaudiovice" aria-label="X" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        <a href="https://www.instagram.com/0xaudiovice" aria-label="Instagram" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.2" cy="6.8" r="1.1"/></svg></a>
+        <a href="https://www.youtube.com/@0xaudiovice" aria-label="YouTube" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="fill" d="M10 9.2v5.6l5-2.8z"/></svg></a>
+        <a href="https://www.tiktok.com/@0xaudiovice" aria-label="TikTok" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><path d="M13 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M13 3.5c.4 2.6 2.2 4.3 4.8 4.5"/></svg></a>
+      </nav>
+</header>
+<main class="doc">
+<h1>Privacy</h1>
+<p class="upd">Last updated December 19, 2026</p>
+<p>Short version: you can browse everything on 0xAudioVice without giving us anything. We only store your email and your gear if you choose to save your rig. We never sell it, never show it publicly, and you can delete it any time.</p>
+
+<h2>What we store</h2>
+<ul>
+<li><b>Your email address</b>, if you sign in to save your rig or ask for fair-price alerts.</li>
+<li><b>Your rig</b>: the IEMs, DACs, DAPs and headphones you add, including anything you type in that is not in our catalog.</li>
+<li><b>Your alert choice</b>: whether you want an email when fair used prices unlock for your gear.</li>
+<li><b>Early-access signups</b> from the form on the home page: your email, what you are interested in, and the IEMs you own.</li>
+</ul>
+<p>Before you sign in, the gear you pick is kept only in your own browser, not on our servers.</p>
+
+<h2>What we use it for</h2>
+<ul>
+<li>To show you your rig on any device you sign in on.</li>
+<li>To send sign-in links and, if you asked for them, fair-price alerts and launch news.</li>
+<li>To decide what to rank next. Gear people own but we have not ranked tells us where to look. We only use this as anonymous counts.</li>
+</ul>
+<p>No ads, no ad trackers, no analytics scripts, and we do not sell or share your data.</p>
+
+<h2>Who handles it for us</h2>
+<ul>
+<li><b>Supabase</b> stores accounts and rigs. Each rig can only be read by the person signed in to it.</li>
+<li><b>Resend</b> sends our sign-in emails.</li>
+<li><b>Google Forms</b> collects early-access signups.</li>
+<li><b>GitHub Pages</b> hosts the site and, like any web host, sees standard request logs such as IP addresses.</li>
+</ul>
+
+<h2>Deleting your data</h2>
+<p>Signed in, tap <b>Delete my rig</b> on the <a href="/next/rig/">My rig</a> page to remove all your gear at once. To delete your account and email too, or to get a copy of what we hold, email <a href="mailto:hello@0xaudiovice.com">hello@0xaudiovice.com</a> from the address you signed in with and we will do it within 30 days.</p>
+
+<h2>Kids</h2>
+<p>0xAudioVice is not meant for children under 13, and we do not knowingly collect their information.</p>
+
+<h2>Changes</h2>
+<p>If this page changes in a way that matters, we will update the date above and, if you have an account, tell you by email.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:hello@0xaudiovice.com">hello@0xaudiovice.com</a></p>
+</main>
+<footer class="site">
+  <span>&copy; 2026 0xAudioVice</span>
+  <a href="mailto:hello@0xaudiovice.com">hello@0xaudiovice.com</a>
+  <a href="/next/privacy/">Privacy</a>
+</footer>
+</body>
+</html>
