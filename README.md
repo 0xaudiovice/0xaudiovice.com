@@ -18,3 +18,6 @@ Landing page on GitHub Pages (CNAME 0xaudiovice.com, DNS at Porkbun). Checklist:
 - Growth measurement: partial. Events and UTM plan defined; weekly KPI view not built yet.
 - SEO content engine: gap. Single page; programmatic IEM, brand and price-band pages from data/public JSON are the next build.
 - Scale: fine for a static page (CDN). The app should stay static/CDN-first with data JSON published from nclab.
+
+## CSP
+Root pages carry a meta Content-Security-Policy with sha256 hashes of each inline script (GitHub Pages cannot send headers). Any edit to an inline script in index.html must update its hash in the meta tag, or that script stops running. Recompute: sha256 of the exact text between <script> and </script>, base64.
