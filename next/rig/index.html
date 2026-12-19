@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My rig | 0xAudioVice</title>
+<meta name="description" content="Log the IEMs, DACs and headphones you own. See where each one ranks, on any device.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0C0B;--bg2:#171412;--line:#2A2522;--ink:#F5F1EA;--muted:#B7AFA5;--dim:#8A8178;--orange:#FF8A3D;
+--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header.site{max-width:1160px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:-.02em;line-height:1}
+.logo .tile{background:var(--orange);color:#14110F;border-radius:6px;padding:5px 7px 6px;font-size:20px}
+.logo .word{font-size:22px}.logo .vice{color:var(--orange)}
+nav.main{flex:1;display:flex;gap:4px}
+nav.main a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500}
+nav.main a[aria-current]{color:var(--ink);background:var(--bg2)}
+.icons{display:flex;gap:2px}
+.icons a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;color:var(--muted)}
+.icons a:hover{color:var(--orange)}
+.icons svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icons svg .fill{fill:currentColor;stroke:none}
+@media(max-width:560px){.icons{display:none}.logo .word{font-size:18px}.logo .tile{font-size:16px}}
+.intro{padding:44px 0 20px}
+h1{font:300 clamp(38px,7vw,58px)/1.04 var(--serif);letter-spacing:-.015em}
+.intro p{margin-top:14px;color:var(--muted);font-size:17px;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0}
+.tools input{flex:1 1 240px;max-width:340px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 14px;font:16px var(--sans)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chips button{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#14110F;border-color:var(--ink)}
+.th,.row>button{display:grid;grid-template-columns:56px 60px minmax(0,1fr) 160px 170px 90px;gap:14px;align-items:center}
+.th{padding:10px 12px;color:var(--dim);font:500 12px/1 var(--mono);border-bottom:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row>button{width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:12px;min-height:64px;cursor:pointer;font:inherit}
+.row>button:hover,.row.open{background:var(--bg2)}
+.rk{font:300 30px/1 var(--serif)}
+.tier{display:inline-flex;align-items:center;justify-content:center;width:42px;height:30px;border-radius:4px;font:800 15px/1 var(--sans);color:#14110F}
+.t-sp{background:#E6B422}.t-s{background:#C2410C;color:#FFF4EC}.t-a{background:#0A7570;color:#EFFFFD}.t-b{background:#3B6E8F;color:#F2F8FC}.t-c{background:#6B7280;color:#FFFFFF}.t-d{background:#D8D4CE}
+.nm small{display:block;color:var(--muted);font-size:13px}.nm b{display:block;font-weight:600;font-size:18px;line-height:1.25}
+.cell{color:var(--muted);font-size:14px}
+.lock{display:inline-flex;align-items:center;gap:5px;font:600 14px/1 var(--mono);color:var(--ink);white-space:nowrap}
+.lock svg{width:11px;height:13px}.lock rect{fill:var(--orange)}.lock path{fill:none;stroke:var(--orange);stroke-width:1.6}
+.detail{display:none;padding:4px 12px 20px 142px;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.row.open .detail{display:flex}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;flex:1 1 280px}
+.detail dt{color:var(--dim)}.detail dd{color:var(--ink)}
+.detail dd a{color:var(--orange)}
+.acts{display:flex;flex-direction:column;gap:8px;flex:0 0 220px}
+.acts a{padding:12px 14px;border-radius:8px;text-align:center;text-decoration:none;font-weight:600}
+.acts .p{background:var(--orange);color:#14110F}.acts .g{border:1px solid var(--line)}
+.soon{font:500 11px/1 var(--mono);border:1px solid var(--line);border-radius:4px;padding:3px 5px;margin-left:6px;color:var(--dim)}
+.empty{padding:28px 12px;color:var(--muted);display:none}
+.note{padding:22px 0 48px;color:var(--dim);font-size:13px;max-width:70ch}
+footer.site{max-width:1160px;margin:0 auto;padding:28px 20px 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;color:var(--dim);font:400 13px/1.5 var(--mono)}
+footer.site a{color:var(--muted);text-decoration:none}
+@media(max-width:860px){
+ .th{display:none}
+ .row>button{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"r n t" "r m f";row-gap:4px}
+ .row>button .rk{grid-area:r;text-align:center}.row>button .tier{grid-area:t}.row>button .nm{grid-area:n}
+ .row>button .c-band{grid-area:m;font-size:12px}.row>button .c-graph{display:none}.row>button .c-fv{grid-area:f;justify-self:end}
+ .detail{padding:4px 12px 18px 12px}.acts{flex:1 1 100%}
+}
+</style>
+<style>
+.cols{display:flex;flex-wrap:wrap;gap:28px;padding:36px 0 56px;align-items:flex-start}
+.panel{flex:1 1 360px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mine{flex:2 1 520px}
+h2{font:600 20px/1.2 var(--sans);margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{flex:1;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#14110F;border-color:var(--ink);font-weight:600}
+input[type=search],input[type=email]{width:100%;height:46px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px var(--sans)}
+input:focus{outline:none;border-color:var(--orange)}
+.res{list-style:none;margin-top:6px}
+.res li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.res .t{flex:1}.res .t b{display:block;font-weight:600}.res .t small{display:block;color:var(--dim);font-size:13px}
+.add{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:500 22px/1 var(--sans);cursor:pointer}
+.add[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#14110F}
+.typed{margin-top:12px;padding:14px;border:1px dashed var(--line);border-radius:10px;display:none}
+.typed .r{display:flex;align-items:center;gap:10px;margin-top:6px}.typed .r b{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:8px;font:700 15px/1 var(--sans);text-decoration:none;cursor:pointer;border:0}
+.btn.p{background:var(--orange);color:#14110F}.btn.g{background:none;border:1px solid var(--line);color:var(--ink)}.btn.o{background:none;border:1px solid var(--orange);color:var(--orange)}
+.mine h1{font:300 clamp(38px,6vw,52px)/1.05 var(--serif)}
+.sub{color:var(--dim);font-size:14px;margin-top:6px}
+.grp{margin-top:22px;color:var(--dim);font:500 12px/1 var(--mono);letter-spacing:.08em}
+.item{display:grid;grid-template-columns:50px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.item .rk{font:300 26px/1 var(--serif);text-align:center}.item .rk.n{font-size:16px;color:var(--dim)}
+.item .x{width:44px;height:44px;border-radius:8px;border:1px solid transparent;background:none;color:var(--dim);cursor:pointer;font-size:18px}
+.item .x:hover{border-color:var(--line);color:var(--ink)}
+.item .st{grid-column:2/4;font-size:13px;color:var(--dim)}
+.empty{padding:20px 0;color:var(--muted)}
+.save{margin-top:22px;padding:18px;border-radius:12px;border:1px solid var(--orange);background:var(--bg2)}
+.save p{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.save label.c{display:flex;gap:10px;align-items:flex-start;margin:12px 0;color:var(--muted);font-size:14px}
+.save label.c input{width:20px;height:20px;margin-top:1px;accent-color:#FF8A3D}
+.msg{margin-top:10px;font-size:14px;color:var(--orange)}
+.acct{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--dim);font-size:14px}
+.acct button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="/next/" aria-label="0xAudioVice home"><span class="tile">0x</span><span class="word">AUDIO<span class="vice">VICE</span></span></a>
+  <nav class="main" aria-label="Main"><a href="/next/rankings/">Rankings</a><a href="/next/rig/" aria-current="page">My rig</a></nav>
+  <nav class="icons" aria-label="0xaudiovice on social">
+        <a href="https://x.com/0xaudiovice" aria-label="X" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        <a href="https://www.instagram.com/0xaudiovice" aria-label="Instagram" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.2" cy="6.8" r="1.1"/></svg></a>
+        <a href="https://www.youtube.com/@0xaudiovice" aria-label="YouTube" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="fill" d="M10 9.2v5.6l5-2.8z"/></svg></a>
+        <a href="https://www.tiktok.com/@0xaudiovice" aria-label="TikTok" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24"><path d="M13 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3M13 3.5c.4 2.6 2.2 4.3 4.8 4.5"/></svg></a>
+      </nav>
+</header>
+<main class="wrap">
+<div class="cols">
+<section class="panel" aria-labelledby="addh">
+<h2 id="addh">Add gear</h2>
+<div class="tabs" role="group" aria-label="Kind of gear">
+<button type="button" data-c="iem" aria-pressed="true">IEMs</button><button type="button" data-c="dac_amp" aria-pressed="false">DACs and DAPs</button><button type="button" data-c="headphone" aria-pressed="false">Headphones</button>
+</div>
+<label class="hp" for="q">Search</label>
+<input id="q" type="search" placeholder="Search brand or model" autocomplete="off">
+<ul class="res" id="res"></ul>
+<div class="typed" id="typed"><div style="color:var(--muted);font-size:14px">Not on the list?</div><div class="r"><b id="typedName"></b><button class="btn o" type="button" id="addTyped">Add it</button></div><div style="color:var(--dim);font-size:12px;margin-top:6px">We will match it to the right model, and it counts toward what we rank next.</div></div>
+</section>
+<section class="mine" aria-labelledby="mineh">
+<h1 id="mineh">My rig</h1>
+<p class="sub" id="status">Pick what you own. Sign in to keep it on any device.</p>
+<div id="list"></div>
+<div class="save" id="save">
+<b>Save your rig</b>
+<p>We email you a sign-in link. No password. Your rig is never shown publicly.</p>
+<form id="signin" novalidate>
+<label class="hp" for="em">Email</label>
+<input id="em" type="email" placeholder="you@email.com" autocomplete="email" required>
+<label class="c"><input type="checkbox" id="alerts" checked><span>Email me when fair used prices unlock for my gear.</span></label>
+<button class="btn p" type="submit" style="width:100%">Email me a sign-in link</button>
+<p class="msg" id="msg" role="status"></p>
+</form>
+</div>
+<div class="acct" id="acct" hidden><span id="who"></span><button type="button" id="out">Sign out</button><button type="button" id="wipe">Delete my rig</button></div>
+</section>
+</div>
+</main>
+<footer class="site">
+  <span>&copy; 2026 0xAudioVice</span>
+  <a href="mailto:hello@0xaudiovice.com">hello@0xaudiovice.com</a>
+</footer>
+<script src="/next/assets/supabase-2.119.2.js"></script>
+<script>
+{
+const SB_URL = "https://fivwyoqmgbfggdkmiubt.supabase.co";
+const SB_KEY = "sb_publishable_a20h9KQLKMk7SWHE6TaZPw_7QyjBd9H";
+const BASE = "/next/";
+const sb = supabase.createClient(SB_URL, SB_KEY);
+const $ = id => document.getElementById(id);
+const LOCK = '<span class="lock" aria-label="Fair used price locked"><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="8" rx="2"/><path d="M3 6V4a3 3 0 0 1 6 0v2"/></svg>$&#8226;&#8226;&#8226;</span>';
+const TIER = {"S+":"t-sp","S":"t-s","A":"t-a","B":"t-b","C":"t-c","D":"t-d"};
+const KIND = {iem:"IEMS",dac_amp:"DACS AND DAPS",headphone:"HEADPHONES"};
+let cat = [], cur = "iem", user = null, saved = [], local = [];
+try { local = JSON.parse(localStorage.getItem("av_rig") || "[]"); } catch (e) { local = []; }
+const keep = () => { try { localStorage.setItem("av_rig", JSON.stringify(local)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const info = name => cat.find(c => norm(c.name) === norm(name || ""));
+const items = () => user ? saved : local;
+const has = (name, c) => items().some(i => (i.catalog_name || i.typed_name) === name && i.category === c);
+
+function results() {
+  const t = norm($("q").value), out = $("res");
+  const pool = cat.filter(c => c.category === cur && (!t || norm(c.name).includes(t)));
+  pool.sort((a, b) => (a.rank || 999) - (b.rank || 999) || a.name.localeCompare(b.name));
+  out.innerHTML = pool.slice(0, t ? 12 : 8).map(c => {
+    const on = has(c.name, cur);
+    return `<li><span class="t"><b>${esc(c.name)}</b><small>${c.rank ? "No. " + c.rank + " in the Top 100" : "Not ranked yet"}</small></span>${c.tier ? `<span class="tier ${TIER[c.tier] || "t-d"}">${esc(c.tier)}</span>` : ""}<button class="add" type="button" data-n="${esc(c.name)}" aria-pressed="${on}" aria-label="${on ? "Remove " : "Add "}${esc(c.name)}">${on ? "&#10003;" : "+"}</button></li>`;
+  }).join("") || "";
+  const typed = $("q").value.trim();
+  $("typed").style.display = typed.length > 1 && !pool.some(c => norm(c.name) === t) ? "block" : "none";
+  $("typedName").textContent = `Add "${typed}" as typed`;
+}
+
+function render() {
+  const all = items();
+  $("status").textContent = user ? `Saved to your account. ${all.length} item${all.length === 1 ? "" : "s"}.` : (all.length ? `${all.length} picked. Sign in below to keep them.` : "Pick what you own. Sign in to keep it on any device.");
+  if (!all.length) { $("list").innerHTML = '<p class="empty">Nothing here yet. Search on the left and tap + on what you own.</p>'; return; }
+  $("list").innerHTML = ["iem", "dac_amp", "headphone"].map(k => {
+    const g = all.filter(i => i.category === k);
+    if (!g.length) return "";
+    return `<p class="grp">${KIND[k]}</p>` + g.map(i => {
+      const name = i.catalog_name || i.typed_name, c = info(i.catalog_name);
+      const rk = c && c.rank ? `<span class="rk">${c.rank}</span>` : `<span class="rk n">${i.typed_name ? "new" : ""}</span>`;
+      const tier = c && c.tier ? `<span class="tier ${TIER[c.tier] || "t-d"}">${esc(c.tier)}</span>` : "<span></span>";
+      const st = i.typed_name ? "Not ranked yet. It counts toward what we rank next." : `Fair used price ${LOCK}`;
+      return `<div class="item">${rk}<span><b>${esc(name)}</b></span>${tier}<button class="x" type="button" data-k="${esc(i.id ?? name)}" data-c="${k}" aria-label="Remove ${esc(name)}">&#215;</button><span class="st">${st}</span></div>`;
+    }).join("");
+  }).join("");
+  $("save").hidden = !!user; $("acct").hidden = !user;
+}
+
+async function add(entry) {
+  if (user) {
+    const { data, error } = await sb.from("rig_items").insert(entry).select().single();
+    if (error) { alert1("Could not save that. Try again."); return; }
+    saved.push(data);
+  } else { local.push(entry); keep(); }
+  render(); results();
+}
+async function remove(name, c, id) {
+  if (user) {
+    const row = saved.find(i => String(i.id) === String(id));
+    if (!row) return;
+    const { error } = await sb.from("rig_items").delete().eq("id", row.id);
+    if (error) { alert1("Could not remove that. Try again."); return; }
+    saved = saved.filter(i => i !== row);
+  } else { local = local.filter(i => !((i.catalog_name || i.typed_name) === name && i.category === c)); keep(); }
+  render(); results();
+}
+function alert1(t) { $("msg").textContent = t; $("status").textContent = t; }
+
+$("res").addEventListener("click", e => {
+  const b = e.target.closest(".add"); if (!b) return;
+  const n = b.dataset.n;
+  if (has(n, cur)) { const it = items().find(i => i.catalog_name === n && i.category === cur); remove(n, cur, it && it.id); }
+  else add({ category: cur, catalog_name: n });
+});
+$("addTyped").addEventListener("click", () => { const t = $("q").value.trim().slice(0, 120); if (t && !has(t, cur)) add({ category: cur, typed_name: t }); $("q").value = ""; results(); });
+$("list").addEventListener("click", e => { const b = e.target.closest(".x"); if (!b) return; const it = items().find(i => String(i.id ?? (i.catalog_name || i.typed_name)) === b.dataset.k && i.category === b.dataset.c); if (it) remove(it.catalog_name || it.typed_name, it.category, it.id); });
+$("q").addEventListener("input", results);
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { cur = b.dataset.c; document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)); results(); }));
+
+$("signin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const em = $("em").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $("msg").textContent = "Check that email address."; $("em").focus(); return; }
+  try { localStorage.setItem("av_alerts", $("alerts").checked ? "1" : "0"); } catch (x) {}
+  $("msg").textContent = "Sending...";
+  const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: location.origin + BASE + "rig/" } });
+  $("msg").textContent = error ? "That did not send. Wait a minute and try again." : "Check your inbox and tap the link. Your picks stay here until you do.";
+});
+$("out").addEventListener("click", async () => { await sb.auth.signOut(); });
+$("wipe").addEventListener("click", async () => {
+  if ($("wipe").dataset.armed !== "1") { $("wipe").dataset.armed = "1"; $("wipe").textContent = "Tap again to delete everything"; return; }
+  const { error } = await sb.from("rig_items").delete().eq("user_id", user.id);
+  if (!error) { saved = []; render(); results(); }
+  $("wipe").dataset.armed = ""; $("wipe").textContent = "Delete my rig";
+});
+
+async function onUser(u) {
+  user = u;
+  if (!u) { saved = []; render(); results(); return; }
+  $("who").textContent = u.email || "";
+  if (local.length) {
+    const { data: cur0 } = await sb.from("rig_items").select("category,catalog_name,typed_name");
+    const seen = new Set((cur0 || []).map(i => i.category + "|" + (i.catalog_name || i.typed_name)));
+    const fresh = local.filter(i => !seen.has(i.category + "|" + (i.catalog_name || i.typed_name)));
+    if (fresh.length) await sb.from("rig_items").insert(fresh);
+    local = []; keep();
+  }
+  let a = null; try { a = localStorage.getItem("av_alerts"); localStorage.removeItem("av_alerts"); } catch (x) {}
+  if (a !== null) await sb.from("user_prefs").upsert({ user_id: u.id, price_alerts: a === "1", updated_at: new Date().toISOString() });
+  const { data } = await sb.from("rig_items").select("*").order("added_at");
+  saved = data || []; render(); results();
+}
+sb.auth.onAuthStateChange((ev, s) => { setTimeout(() => onUser(s ? s.user : null), 0); });
+fetch(BASE + "data/catalog.json").then(r => r.json()).then(d => { cat = d; const want = new URLSearchParams(location.search).get("add"); if (want) { const c = info(want); history.replaceState(null, "", location.pathname); if (c && !has(c.name, c.category)) { cur = c.category; add({ category: c.category, catalog_name: c.name }); } } render(); results(); }).catch(() => { $("res").innerHTML = '<li class="empty">Could not load the list. Refresh to try again.</li>'; });
+render();
+}
+</script>
+</body>
+</html>
