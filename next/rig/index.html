@@ -277,6 +277,14 @@ async function onUser(u) {
 sb.auth.onAuthStateChange((ev, s) => { setTimeout(() => onUser(s ? s.user : null), 0); });
 fetch(BASE + "data/catalog.json").then(r => r.json()).then(d => { cat = d; const want = new URLSearchParams(location.search).get("add"); if (want) { const c = info(want); history.replaceState(null, "", location.pathname); if (c && !has(c.name, c.category)) { cur = c.category; add({ category: c.category, catalog_name: c.name }); } } render(); results(); }).catch(() => { $("res").innerHTML = '<li class="empty">Could not load the list. Refresh to try again.</li>'; });
 render();
+const QS = new URLSearchParams(location.search);
+if (QS.get("token_hash")) {
+  $("msg").textContent = "Signing you in...";
+  sb.auth.verifyOtp({ token_hash: QS.get("token_hash"), type: QS.get("type") || "email" }).then(({ error }) => {
+    history.replaceState(null, "", location.pathname);
+    $("msg").textContent = error ? "That link did not work (" + error.message + "). Send yourself a new one and use the newest email." : "";
+  });
+}
 if (AUTH_ERR) { $("msg").textContent = "That link did not work (" + AUTH_ERR.replace(/\+/g, " ") + "). Send yourself a new one and use the newest email."; history.replaceState(null, "", location.pathname); }
 }
 </script>
