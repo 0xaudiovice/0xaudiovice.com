@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7ZP43L7"></script>
-<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
 <meta charset="utf-8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"],wait_for_update:500});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});try{if(localStorage.getItem('av_consent')==='granted')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}gtag('js',new Date());</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K7ZP43L7"></script>
+<link rel="canonical" href="https://0xaudiovice.com/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src https://*.googletagmanager.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="0xAudioVice">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://0xaudiovice.com/#org", "name": "0xAudioVice", "url": "https://0xaudiovice.com/", "logo": "https://0xaudiovice.com/apple-touch-icon.png", "sameAs": ["https://x.com/0xaudiovice", "https://www.instagram.com/0xaudiovice", "https://www.youtube.com/@0xaudiovice", "https://www.tiktok.com/@0xaudiovice"]}, {"@type": "WebSite", "@id": "https://0xaudiovice.com/#site", "url": "https://0xaudiovice.com/", "name": "0xAudioVice", "publisher": {"@id": "https://0xaudiovice.com/#org"}}]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>0xAudioVice</title>
 <meta name="description" content="Our own IEM ranking, free to browse. Real used prices, deals and EQ on the way. Hear the difference. Pay the right price.">
@@ -355,5 +361,13 @@ document.querySelectorAll(".arrows button").forEach(function (b) {
   });
 })();
 </script>
+<div id="cmp" role="dialog" aria-live="polite" aria-label="Cookie choices" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:560px;margin:0 auto;background:#1B1714;border:1px solid #3a332d;border-radius:10px;padding:16px;color:#F5F1EA;font:15px/1.5 'Inter Tight',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+<p style="margin:0 0 12px">We use cookies for analytics and, later, ads. Choose whether to allow them. <a href="/next/privacy/" style="color:#FF8A3D">Privacy</a></p>
+<div style="display:flex;gap:8px"><button type="button" id="cmpY" style="flex:1;min-height:44px;border:0;border-radius:8px;background:#FF8A3D;color:#14110F;font-weight:700;cursor:pointer">Accept</button><button type="button" id="cmpN" style="flex:1;min-height:44px;border:1px solid #3a332d;border-radius:8px;background:none;color:#F5F1EA;font-weight:600;cursor:pointer">Reject</button></div></div>
+<script>(function(){var c;try{c=localStorage.getItem('av_consent')}catch(e){}var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(c||!/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz))return;var b=document.getElementById('cmp');b.hidden=false;
+function set(v){try{localStorage.setItem('av_consent',v)}catch(e){}var g=v==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});b.hidden=true;}
+document.getElementById('cmpY').addEventListener('click',function(){set('granted')});document.getElementById('cmpN').addEventListener('click',function(){set('denied')});})();</script>
+<script>document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;try{var u=new URL(a.href,location.href);if(u.hostname&&u.hostname!==location.hostname&&/^https?:$/.test(u.protocol)&&window.gtag)gtag('event','click',{link_url:u.href,link_domain:u.hostname,outbound:true});}catch(e){}},true);</script>
 </body>
 </html>
