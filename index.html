@@ -11,6 +11,23 @@
 <meta property="og:image" content="https://0xaudiovice.com/og.png">
 <meta property="og:url" content="https://0xaudiovice.com/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://0xaudiovice.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://0xaudiovice.com/#org","name":"0xAudioVice","url":"https://0xaudiovice.com/","logo":"https://0xaudiovice.com/apple-touch-icon.png","email":"hello@0xaudiovice.com","sameAs":["https://x.com/0xaudiovice","https://www.instagram.com/0xaudiovice","https://www.youtube.com/@0xaudiovice","https://www.tiktok.com/@0xaudiovice"]},
+{"@type":"WebSite","@id":"https://0xaudiovice.com/#site","name":"0xAudioVice","url":"https://0xaudiovice.com/","publisher":{"@id":"https://0xaudiovice.com/#org"}}]}
+</script>
+<script>
+/* Analytics (STANDARDS.md 1): set GA_ID to the GA4 measurement ID (G-XXXXXXX) to turn tracking on. Empty = nothing loads.
+   Consent Mode v2: denied by default in the EEA, UK and Switzerland (cookieless pings only), granted elsewhere. */
+var GA_ID = "G-4BTGPPTB9F";
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]});
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+if (GA_ID) { var g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID; document.head.appendChild(g); gtag("js",new Date()); gtag("config",GA_ID); }
+function track(name, params){ if (GA_ID) gtag("event", name, params || {}); }
+</script>
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,7 +246,7 @@ footer a:hover{color:var(--orange)}
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn primary" type="submit">Get early access</button>
         </form>
-        <p class="done">You are on the list.<span class="small">While you wait, follow along on <a href="https://x.com/0xaudiovice" target="_blank" rel="noopener me">X</a>, <a href="https://www.instagram.com/0xaudiovice" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.youtube.com/@0xaudiovice" target="_blank" rel="noopener me">YouTube</a> and <a href="https://www.tiktok.com/@0xaudiovice" target="_blank" rel="noopener me">TikTok</a>.</span></p>
+        <p class="done">You are on the list.<span class="small">While you wait, follow along on <a href="https://x.com/0xaudiovice" target="_blank" rel="noopener me">X</a>, <a href="https://www.instagram.com/0xaudiovice" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.youtube.com/@0xaudiovice" target="_blank" rel="noopener me">YouTube</a> and <a href="https://www.tiktok.com/@0xaudiovice" target="_blank" rel="noopener me">TikTok</a>.</span><span class="small">Know someone who overpays for IEMs? <a href="#" id="shareLink">Share 0xAudioVice</a><span id="shareMsg" aria-live="polite"></span></span></p>
       </div>
     </div>
   </div>
@@ -306,6 +323,7 @@ footer a:hover{color:var(--orange)}
   <footer>
     <a class="logo" href="/" aria-label="0xAudioVice"><span class="tile" style="font-size:14px;padding:4px 5px 5px">0x</span><span class="word" style="font-size:15px">AUDIO<span class="vice">VICE</span></span></a>
     <a href="mailto:hello@0xaudiovice.com">hello@0xaudiovice.com</a>
+    <a href="/privacy.html">Privacy</a>
     <span>&copy; 2026 0xAudioVice</span>
   </footer>
 </div>
@@ -322,6 +340,7 @@ document.getElementById("joinForm").addEventListener("submit", function (e) {
   if (!f.querySelector("input[name=want]:checked")) { hint.style.display = "block"; return; }
   hint.style.display = "none";
   var done = function () { document.getElementById("join").classList.add("sent"); };
+  track("sign_up", { method: "early_access", want: Array.prototype.map.call(f.querySelectorAll("input[name=want]:checked"), function (c) { return c.value; }).join(",") });
   if (!FORM.action) { done(); return; }
   var d = new URLSearchParams();
   d.append(FORM.email, em);
@@ -329,6 +348,21 @@ document.getElementById("joinForm").addEventListener("submit", function (e) {
   if (f.owned.value.trim()) d.append(FORM.owned, f.owned.value.trim());
   fetch(FORM.action, { method: "POST", mode: "no-cors", body: d }).then(done, done);
 });
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href^='http']");
+  if (a && a.hostname !== location.hostname) track("click_outbound", { link_domain: a.hostname, link_url: a.href });
+});
+(function () {
+  var b = document.getElementById("shareLink"), msg = document.getElementById("shareMsg");
+  if (!b) return;
+  b.addEventListener("click", function (e) {
+    e.preventDefault();
+    var url = "https://0xaudiovice.com/?utm_source=referral&utm_medium=share&utm_campaign=early_access";
+    var data = { title: "0xAudioVice", text: "IEM rankings, real used prices and EQ. Hear the difference. Pay the right price.", url: url };
+    if (navigator.share) { navigator.share(data).then(function () { track("share", { method: "native", content_type: "site" }); }, function () {}); }
+    else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { msg.textContent = " Link copied."; track("share", { method: "copy", content_type: "site" }); }); }
+  });
+})();
 document.querySelectorAll(".arrows button").forEach(function (b) {
   b.addEventListener("click", function () { var r = document.getElementById("rail"); r.scrollBy({ left: b.dataset.d * r.clientWidth * 0.8, behavior: "smooth" }); });
 });
