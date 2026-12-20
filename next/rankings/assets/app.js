@@ -936,7 +936,7 @@ GCH.push(['watching','Watching',g=>SAVED.watch.has(g.key)]);
 const bellInd=r=>(r&&r.key&&SAVED.watch.has(r.key))?`<span class="svi bell tc-bell" role="img" aria-label="${WTIP}" data-tip="${WTIP}">${ic('bell')}</span>`:'';
 function updateWatchLink(){let a=document.querySelector('.nwatch');const n=SAVED.watch.size;
  if(!n){a&&a.remove();return}
- if(!a){a=document.createElement('a');a.className='nwatch';a.href='#listings';const th=document.querySelector('.top .theme');th.parentNode.insertBefore(a,th)}
+ if(!a){a=document.createElement('a');a.className='nwatch';a.href='#listings';const th=document.querySelector('header.site .theme');th.parentNode.insertBefore(a,th)}
  a.setAttribute('aria-label',`Watching ${n} model${n>1?'s':''}. Show their listings.`);a.dataset.tip=`Watching ${n} model${n>1?'s':''}. Show their listings.`;a.innerHTML=`${ic('bell')}<b>${n}</b>`}
 document.addEventListener('click',e=>{const a=e.target.closest('.nwatch');if(!a)return;S.lchips=new Set(['watching']);S.lq='';S.lband=S.ltier=S.lsrc='';if(S.page==='listings'){renderPage('listings');e.preventDefault();lSyncUrl&&lSyncUrl()}},true);
 {const _gf2=gearFrom;gearFrom=function(i){_gf2(i);updateWatchLink()}}

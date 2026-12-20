@@ -1081,3 +1081,33 @@ footer.site a:hover{color:var(--r2-ink)}
 #pubshare .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .pubnets{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
 .how{margin:-4px 0 16px;max-width:70ch;color:var(--r2-ink-muted);font:15px/1.5 var(--r2-font-ui)}.how b{color:var(--r2-ink);font-weight:600}
+
+/* Site header and hero grid, matching the home and /next/iem/ pages (2026-12-20) */
+header.site{--bg:#0E0C0B;--bg2:#171412;--line:#2A2522;--ink:#F5F1EA;--muted:#B7AFA5;--orange:#FF8A3D;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  position:relative;z-index:20;max-width:1160px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);font-family:var(--sans);color:var(--ink)}
+[data-theme=light] header.site{--bg:#FAF8F5;--bg2:#F1EEE8;--line:#DDD6CB;--ink:#14110F;--muted:#5C564F}
+header.site .logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+header.site .logo .tile{display:inline-block;width:auto;height:auto;place-items:initial;border:0;margin:0;object-fit:initial;background:var(--orange);color:#14110F;border-radius:6px;padding:5px 7px 6px;font:800 20px/1 var(--sans);letter-spacing:-.02em}
+header.site .logo .word{font:800 22px/1 var(--sans);letter-spacing:-.02em}
+header.site .logo .word{font-size:22px}header.site .logo .vice{color:var(--orange)}
+[data-theme=light] header.site .logo .vice{color:#B23A0B}
+header.site nav.main{flex:1;display:flex;gap:4px}
+header.site nav.main a{padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:500;font-size:16px}
+header.site nav.main a[aria-current]{color:var(--ink);background:var(--bg2)}
+header.site .icons{display:flex;gap:2px}
+header.site .icons a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;color:var(--muted)}
+header.site .icons a:hover{color:var(--orange)}
+[data-theme=light] header.site .icons a:hover{color:#B23A0B}
+header.site .icons svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header.site .icons svg .fill{fill:currentColor;stroke:none}
+header.site .theme{display:inline-grid;place-items:center;width:44px;height:44px;margin-left:4px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer;flex:none}
+header.site .theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+[data-theme=light] header.site .theme svg{fill:currentColor;stroke:none}
+header.site nav.main a{white-space:nowrap}
+@media(max-width:560px){header.site{gap:8px;padding:12px 14px}header.site nav.main{gap:0}header.site nav.main a{padding:8px 9px;font-size:15px}header.site .theme{width:40px;height:40px}header.site .icons{display:none}header.site .logo .word{font-size:18px}header.site .logo .tile{font-size:16px}}
+.sitegrid{position:absolute;left:0;right:0;top:0;height:560px;z-index:0;pointer-events:none;--grid:#1E1A18;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%)}
+[data-theme=light] .sitegrid{--grid:#E9E4DC}
+body{position:relative}
+#app{position:relative;z-index:1}
