@@ -1123,3 +1123,6 @@ header.site .logo .word{font-size:22px}
 @media(max-width:560px){header.site nav.main{margin-left:8px}header.site nav.main a{padding:0 8px;font-size:14px}}
 header.site .logo .tile,header.site .logo .word{letter-spacing:-.32px}
 @media(min-width:561px){header.site nav.main{margin-left:28px}}
+/* Header centered on the first grid line (48px), same as the home page (NC 2026-12-20) */
+header.site{padding-top:26px}
+@media(max-width:560px){header.site{padding-top:28px}}
