@@ -1005,6 +1005,7 @@ function hls(){return''}
 function subBand(){return''}
 function foot(){return `<p class="foot">The AudioVice Top 100: our own ranking, built from trusted reviewers on one scale with our own weighting. Price bands use the new price. Frequency graphs are credited to their squig.link reviewers. Fair used prices unlock soon.</p>`}
 function home(){return `<div class="wrap"><div class="sh" id="list"><h1>The AudioVice Top 100</h1><span class="muted num">${IEMS.length} models ranked</span></div>
+ <p class="how"><b>How we listen:</b> Vocals front and center. Bass you feel, never mud. Treble with teeth. And nothing gets lost in the mix.</p>
  <div class="split" id="split"><div class="tbl"><div class="tools"><label class="search">${ic('search')}<span class="sr">Search IEMs</span><input id="q" type="search" placeholder="Search brand or model" value="${S.q}" autocomplete="off"></label>${topCtl()}</div>
  <div id="rowsbox">${rowsHtml(S.q,'all')}</div></div></div>${foot()}</div>`}
 function row(r){const top=r.rank<=3?' top3':'';const sel=(P.k===r.k)?' sel':'';
@@ -1043,6 +1044,23 @@ function stripInner(ctx){const r=ctx.r;const card=tradingCard(r,['own','share'],
  return `<div class="sbody"><div class="strip-top"><span></span><button class="xbtn" data-act="close" aria-label="Close details" data-tip="Close. Escape also closes.">${ic('close')}</button></div>
  ${trailHtml()}<div class="sgrid"><div class="sb sbc">${card}</div><div class="sb sbp">${pubPos(r)}</div><div class="sb sbl">${pubInfo(r)}</div></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act=clear]');if(!b)return;S.q='';const q=$('#q');if(q)q.value='';const bx=$('#rowsbox');if(bx)bx.innerHTML=rowsHtml('')},true);
+/* ---- share: same loop as the rest of the site (links to /next/iem/<slug>/, utm tags, GA4 share event) ---- */
+function pubShareUrl(r,src){const u=new URL('/next/iem/'+r.slug+'/',location.origin);u.searchParams.set('utm_source','share');u.searchParams.set('utm_medium','referral');u.searchParams.set('utm_campaign','card');return u.href}
+const pubTitle=r=>`${r.b} ${r.m}: #${r.rank} in the AudioVice Top 100`;
+function pubShareEvt(m,r){if(window.gtag)gtag('event','share',{method:m,content_type:'card',item_id:r.slug})}
+function pubShareSet(r){const box=$('#pubshare');if(!box)return;const url=pubShareUrl(r),t=pubTitle(r);
+ const canFile=!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'x.png',{type:'image/png'})]}));
+ box.innerHTML=`${canFile?`<button type="button" class="btn pri" data-pubshare="image">${ic('share')}Share image</button>`:''}
+ <div class="pubnets"><button type="button" class="btn" data-share="/next/iem/${r.slug}/" data-title="${tt(t)}" data-campaign="card" data-id="${r.slug}">${ic('share')}Share link</button>
+ <a class="btn" data-pubshare="x" href="https://x.com/intent/post?text=${encodeURIComponent(t)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">X</a>
+ <a class="btn" data-pubshare="reddit" href="https://www.reddit.com/submit?title=${encodeURIComponent(t)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">Reddit</a></div>
+ <p class="muted" style="margin:0;font-size:13px">${canFile?'Share image opens your phone\'s share sheet for Instagram, TikTok, WhatsApp and the rest. ':''}Links open this IEM's page.</p>`}
+async function openShare(k){shareK=k;lastFocus=document.activeElement;const m=$('#shm');m.classList.add('on');await paintShare();pubShareSet(byK(k));$('#shm .xbtn').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pubshare]');if(!b)return;const r=byK(shareK);if(!r)return;const how=b.dataset.pubshare;
+ if(how!=='image'){pubShareEvt(how,r);return}
+ e.preventDefault();const c=window.__shareCanvas;if(!c)return;c.toBlob(async bl=>{if(!bl)return;const f=new File([bl],`0xaudiovice-${r.slug}-${shareFmt}.png`,{type:'image/png'});
+  try{await navigator.share({files:[f],title:pubTitle(r),text:pubTitle(r)+' '+pubShareUrl(r)});pubShareEvt('native_image',r)}catch(_){}},'image/png')});
+document.addEventListener('click',e=>{if(e.target.closest('#shm [data-fmt]'))setTimeout(()=>{const r=byK(shareK);if(r)pubShareSet(r)},50)});
 
 (function(){const q=new URLSearchParams(location.search);const d=document.documentElement;d.setAttribute('data-theme',q.get('theme')==='dark'?'dark':q.get('theme')==='light'?'light':(LS.get('av_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')));
  if(q.get('wm'))d.setAttribute('data-wm',q.get('wm'));if(q.get('hdr'))d.setAttribute('data-hdr',q.get('hdr'));
