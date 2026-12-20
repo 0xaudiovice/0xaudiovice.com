@@ -1,33 +1,9 @@
 [
  {
-  "slug": "campfire-chimera",
-  "brand": "Campfire",
-  "model": "Chimera",
-  "credit": "Photo: Campfire"
- },
- {
-  "slug": "flipears-arion",
-  "brand": "Flipears",
-  "model": "Arion",
-  "credit": "Photo: 0xAudioVice"
- },
- {
-  "slug": "forte-ears-macbeth",
-  "brand": "Forte Ears",
-  "model": "Macbeth",
-  "credit": "Photo: Forte Ears"
- },
- {
   "slug": "subtonic-storm",
   "brand": "Subtonic",
   "model": "Storm",
   "credit": "Photo: Subtonic"
- },
- {
-  "slug": "fatfreq-grand-maestro",
-  "brand": "FATFreq",
-  "model": "Grand Maestro",
-  "credit": "Photo: FATFreq"
  },
  {
   "slug": "canpur-cp622b",
@@ -36,10 +12,28 @@
   "credit": "Photo: Canpur"
  },
  {
-  "slug": "alpha-omega-omega",
-  "brand": "Alpha Omega",
-  "model": "Omega",
-  "credit": "Photo: Alpha Omega"
+  "slug": "flipears-arion",
+  "brand": "Flipears",
+  "model": "Arion",
+  "credit": "Photo: 0xAudioVice"
+ },
+ {
+  "slug": "fatfreq-grand-maestro",
+  "brand": "FATFreq",
+  "model": "Grand Maestro",
+  "credit": "Photo: FATFreq"
+ },
+ {
+  "slug": "thieaudio-valhalla",
+  "brand": "Thieaudio",
+  "model": "Valhalla",
+  "credit": "Photo: Thieaudio"
+ },
+ {
+  "slug": "thieaudio-monarch-mkiv",
+  "brand": "Thieaudio",
+  "model": "Monarch MKIV",
+  "credit": "Photo: Thieaudio"
  },
  {
   "slug": "craft-ears-leszy",
@@ -54,10 +48,34 @@
   "credit": "Photo: Thieaudio"
  },
  {
-  "slug": "thieaudio-monarch-mkiv",
-  "brand": "Thieaudio",
-  "model": "Monarch MKIV",
-  "credit": "Photo: Thieaudio"
+  "slug": "forte-ears-macbeth",
+  "brand": "Forte Ears",
+  "model": "Macbeth",
+  "credit": "Photo: Forte Ears"
+ },
+ {
+  "slug": "campfire-chimera",
+  "brand": "Campfire",
+  "model": "Chimera",
+  "credit": "Photo: Campfire"
+ },
+ {
+  "slug": "aful-dawn-x",
+  "brand": "Aful",
+  "model": "Dawn-X",
+  "credit": "Photo: Aful"
+ },
+ {
+  "slug": "letshuoer-sonata",
+  "brand": "Letshuoer",
+  "model": "Sonata",
+  "credit": "Photo: Letshuoer"
+ },
+ {
+  "slug": "letshuoer-cadenza-12",
+  "brand": "Letshuoer",
+  "model": "Cadenza 12",
+  "credit": "Photo: Letshuoer"
  },
  {
   "slug": "lime-ears-maris",
@@ -72,16 +90,22 @@
   "credit": "Photo: Thieaudio"
  },
  {
-  "slug": "thieaudio-valhalla",
-  "brand": "Thieaudio",
-  "model": "Valhalla",
-  "credit": "Photo: Thieaudio"
+  "slug": "alpha-omega-omega",
+  "brand": "Alpha Omega",
+  "model": "Omega",
+  "credit": "Photo: Alpha Omega"
  },
  {
-  "slug": "symphonyears-pre5tige",
-  "brand": "SymphonyEars",
-  "model": "PRE5TIGE",
-  "credit": "Photo: SymphonyEars"
+  "slug": "dunu-glacier",
+  "brand": "Dunu",
+  "model": "Glacier",
+  "credit": "Photo: Dunu"
+ },
+ {
+  "slug": "mysticraft-hex",
+  "brand": "Mysticraft",
+  "model": "Hex",
+  "credit": "Photo: Mysticraft"
  },
  {
   "slug": "flipears-aurora",
@@ -90,10 +114,22 @@
   "credit": "Photo: Flipears"
  },
  {
+  "slug": "symphonyears-pre5tige",
+  "brand": "SymphonyEars",
+  "model": "PRE5TIGE",
+  "credit": "Photo: SymphonyEars"
+ },
+ {
   "slug": "kinera-frigg",
   "brand": "Kinera",
   "model": "Frigg",
   "credit": "Photo: Kinera"
+ },
+ {
+  "slug": "xenns-top-pro",
+  "brand": "XENNS",
+  "model": "Top Pro",
+  "credit": "Photo: XENNS"
  },
  {
   "slug": "effect-audio-perseus",
@@ -102,22 +138,28 @@
   "credit": "Photo: Effect Audio"
  },
  {
-  "slug": "nowa-acoustics-inferno",
-  "brand": "Nowa Acoustics",
-  "model": "Inferno",
-  "credit": "Photo: Nowa Acoustics"
- },
- {
   "slug": "symphonyears-hexad-ii",
   "brand": "SymphonyEars",
   "model": "Hexad II",
   "credit": "Photo: SymphonyEars"
  },
  {
-  "slug": "aful-dawn-x",
-  "brand": "Aful",
-  "model": "Dawn-X",
-  "credit": "Photo: Aful"
+  "slug": "hisenior-mega5est",
+  "brand": "Hisenior",
+  "model": "Mega5EST",
+  "credit": "Photo: Hisenior"
+ },
+ {
+  "slug": "mysticraft-myth",
+  "brand": "Mysticraft",
+  "model": "Myth",
+  "credit": "Photo: Mysticraft"
+ },
+ {
+  "slug": "nowa-acoustics-inferno",
+  "brand": "Nowa Acoustics",
+  "model": "Inferno",
+  "credit": "Photo: Nowa Acoustics"
  },
  {
   "slug": "tin-hifi-p2-ultra",
@@ -138,15 +180,117 @@
   "credit": "Photo: FATFreq"
  },
  {
+  "slug": "softears-volume-s",
+  "brand": "Softears",
+  "model": "Volume S",
+  "credit": "Photo: Softears"
+ },
+ {
   "slug": "hisenior-mega7",
   "brand": "Hisenior",
   "model": "Mega7",
   "credit": "Photo: Hisenior"
  },
  {
-  "slug": "hisenior-mega5est",
+  "slug": "thieaudio-hype-4-mkii",
+  "brand": "Thieaudio",
+  "model": "Hype 4 MKII",
+  "credit": "Photo: Thieaudio"
+ },
+ {
+  "slug": "thieaudio-origin",
+  "brand": "Thieaudio",
+  "model": "Origin",
+  "credit": "Photo: Thieaudio"
+ },
+ {
+  "slug": "hisenior-mega5est-bass",
   "brand": "Hisenior",
-  "model": "Mega5EST",
+  "model": "Mega5EST Bass+",
+  "credit": "Photo: 0xAudioVice"
+ },
+ {
+  "slug": "alpha-omega-ra",
+  "brand": "Alpha Omega",
+  "model": "RA",
+  "credit": "Photo: Alpha Omega"
+ },
+ {
+  "slug": "softears-twilight",
+  "brand": "Softears",
+  "model": "Twilight",
+  "credit": "Photo: Softears"
+ },
+ {
+  "slug": "xenns-mangird-tea-pro-se",
+  "brand": "XENNS",
+  "model": "Mangird Tea Pro SE",
+  "credit": "Photo: XENNS"
+ },
+ {
+  "slug": "lime-ears-incognita",
+  "brand": "Lime Ears",
+  "model": "Incognita",
+  "credit": "Photo: Lime Ears"
+ },
+ {
+  "slug": "linsoul-avant",
+  "brand": "Linsoul",
+  "model": "Avant",
+  "credit": "Photo: Linsoul"
+ },
+ {
+  "slug": "fir-audio-rn6",
+  "brand": "Fir Audio",
+  "model": "RN6",
+  "credit": "Photo: Fir Audio"
+ },
+ {
+  "slug": "nicehck-rockies",
+  "brand": "NICEHCK",
+  "model": "Rockies",
+  "credit": "Photo: NICEHCK"
+ },
+ {
+  "slug": "penon-archangel",
+  "brand": "Penon",
+  "model": "Archangel",
+  "credit": "Photo: Penon"
+ },
+ {
+  "slug": "softears-rsv-mk-ii",
+  "brand": "Softears",
+  "model": "RSV MK II",
+  "credit": "Photo: Softears"
+ },
+ {
+  "slug": "fatfreq-quantum",
+  "brand": "FATFreq",
+  "model": "Quantum",
+  "credit": "Photo: FATFreq"
+ },
+ {
+  "slug": "64-audio-volur",
+  "brand": "64 Audio",
+  "model": "Volur",
+  "credit": "Photo: 64 Audio"
+ },
+ {
+  "slug": "punch-audio-martilo",
+  "brand": "Punch Audio",
+  "model": "Martilo",
+  "credit": "Photo: Punch Audio"
+ },
+ {
+  "slug": "64-audio-u12t",
+  "brand": "64 Audio",
+  "model": "U12T",
+  "credit": "Photo: 64 Audio"
+ },
+ {
+  "slug": "hisenior-cano-cristales",
+  "brand": "Hisenior",
+  "model": "Cano Cristales",
   "credit": "Photo: Hisenior"
  },
  {
@@ -156,142 +300,22 @@
   "credit": "Photo: Hidizs"
  },
  {
-  "slug": "alpha-omega-ra",
-  "brand": "Alpha Omega",
-  "model": "RA",
-  "credit": "Photo: Alpha Omega"
- },
- {
-  "slug": "fatfreq-quantum",
-  "brand": "FATFreq",
-  "model": "Quantum",
-  "credit": "Photo: FATFreq"
- },
- {
-  "slug": "hisenior-mega5est-bass",
-  "brand": "Hisenior",
-  "model": "Mega5EST Bass+",
-  "credit": "Photo: 0xAudioVice"
- },
- {
-  "slug": "xenns-top-pro",
-  "brand": "Xenns",
-  "model": "Top Pro",
-  "credit": "Photo: Xenns"
- },
- {
-  "slug": "thieaudio-hype-4-mkii",
-  "brand": "Thieaudio",
-  "model": "Hype 4 MKII",
-  "credit": "Photo: Thieaudio"
- },
- {
-  "slug": "lime-ears-incognita",
-  "brand": "Lime Ears",
-  "model": "Incognita",
-  "credit": "Photo: Lime Ears"
- },
- {
-  "slug": "ice-labs-prismatica",
-  "brand": "Ice Labs",
-  "model": "Prismatica",
-  "credit": "Photo: Ice Labs"
- },
- {
-  "slug": "hisenior-cano-cristales",
-  "brand": "Hisenior",
-  "model": "Cano Cristales",
-  "credit": "Photo: Hisenior"
- },
- {
-  "slug": "fir-audio-rn6",
-  "brand": "Fir Audio",
-  "model": "RN6",
-  "credit": "Photo: Fir Audio"
- },
- {
-  "slug": "thieaudio-origin",
-  "brand": "Thieaudio",
-  "model": "Origin",
-  "credit": "Photo: Thieaudio"
- },
- {
-  "slug": "punch-audio-martilo",
-  "brand": "Punch Audio",
-  "model": "Martilo",
-  "credit": "Photo: Punch Audio"
- },
- {
   "slug": "kiwi-ears-halcyon",
   "brand": "Kiwi Ears",
   "model": "Halcyon",
   "credit": "Photo: Kiwi Ears"
  },
  {
-  "slug": "hidizs-mp145",
-  "brand": "Hidizs",
-  "model": "MP145",
-  "credit": "Photo: Hidizs"
+  "slug": "7th-acoustic-supernova",
+  "brand": "7th Acoustic",
+  "model": "Supernova",
+  "credit": "Photo: 7th Acoustic"
  },
  {
-  "slug": "64-audio-volur",
-  "brand": "64 Audio",
-  "model": "Volur",
-  "credit": "Photo: 64 Audio"
- },
- {
-  "slug": "juzear-harrier",
-  "brand": "Juzear",
-  "model": "Harrier",
-  "credit": "Photo: Juzear"
- },
- {
-  "slug": "kiwi-ears-orchestra-ii",
+  "slug": "kiwi-ears-astral",
   "brand": "Kiwi Ears",
-  "model": "Orchestra II",
+  "model": "Astral",
   "credit": "Photo: Kiwi Ears"
- },
- {
-  "slug": "hidizs-mp145-pro",
-  "brand": "Hidizs",
-  "model": "MP145 Pro",
-  "credit": "Photo: Hidizs"
- },
- {
-  "slug": "kefine-arnar",
-  "brand": "Kefine",
-  "model": "Arnar",
-  "credit": "Photo: Kefine"
- },
- {
-  "slug": "xenns-tea-pro",
-  "brand": "Xenns",
-  "model": "Tea Pro",
-  "credit": "Photo: Xenns"
- },
- {
-  "slug": "ooopus-x-op-22",
-  "brand": "ooopus",
-  "model": "x OP.22",
-  "credit": "Photo: ooopus"
- },
- {
-  "slug": "fatfreq-deuce",
-  "brand": "FATFreq",
-  "model": "Deuce",
-  "credit": "Photo: FATFreq"
- },
- {
-  "slug": "melodic-artification-alter-ego",
-  "brand": "Melodic Artification",
-  "model": "Alter Ego",
-  "credit": "Photo: Melodic Artification"
- },
- {
-  "slug": "epz-p40",
-  "brand": "EPZ",
-  "model": "P40",
-  "credit": "Photo: EPZ"
  },
  {
   "slug": "thieaudio-oracle-mkiii",
@@ -300,16 +324,64 @@
   "credit": "Photo: Thieaudio"
  },
  {
+  "slug": "fatfreq-deuce",
+  "brand": "FATFreq",
+  "model": "Deuce",
+  "credit": "Photo: FATFreq"
+ },
+ {
+  "slug": "epz-550",
+  "brand": "EPZ",
+  "model": "550",
+  "credit": "Photo: EPZ"
+ },
+ {
+  "slug": "crinear-reference",
+  "brand": "CrinEar",
+  "model": "Reference",
+  "credit": "Photo: CrinEar"
+ },
+ {
+  "slug": "xenns-tea-pro",
+  "brand": "XENNS",
+  "model": "Tea Pro",
+  "credit": "Photo: XENNS"
+ },
+ {
+  "slug": "juzear-harrier",
+  "brand": "Juzear",
+  "model": "Harrier",
+  "credit": "Photo: Juzear"
+ },
+ {
+  "slug": "juzear-x-koto-nebula",
+  "brand": "Juzear x Koto",
+  "model": "Nebula",
+  "credit": "Photo: Juzear x Koto"
+ },
+ {
+  "slug": "oriveti-grand-oriveti-supremacy",
+  "brand": "Oriveti",
+  "model": "Grand Oriveti Supremacy",
+  "credit": "Photo: Oriveti"
+ },
+ {
+  "slug": "isn-ebc80",
+  "brand": "ISN",
+  "model": "EBC80",
+  "credit": "Photo: ISN"
+ },
+ {
+  "slug": "crinear-project-meta",
+  "brand": "CrinEar",
+  "model": "Project Meta",
+  "credit": "Photo: CrinEar"
+ },
+ {
   "slug": "kiwi-ears-x-hbb-punch",
   "brand": "Kiwi Ears",
   "model": "x HBB Punch",
   "credit": "Photo: Kiwi Ears"
- },
- {
-  "slug": "kefine-klean-sv",
-  "brand": "Kefine",
-  "model": "Klean SV",
-  "credit": "Photo: Kefine"
  },
  {
   "slug": "moondrop-x-crinacle-dusk",
@@ -318,16 +390,118 @@
   "credit": "Photo: Moondrop"
  },
  {
+  "slug": "tansio-mirai-shock",
+  "brand": "Tansio",
+  "model": "Mirai Shock",
+  "credit": "Photo: Tansio"
+ },
+ {
+  "slug": "kiwi-ears-orchestra-ii",
+  "brand": "Kiwi Ears",
+  "model": "Orchestra II",
+  "credit": "Photo: Kiwi Ears"
+ },
+ {
+  "slug": "ziigaat-odyssey",
+  "brand": "ZiiGaat",
+  "model": "Odyssey",
+  "credit": "Photo: ZiiGaat"
+ },
+ {
+  "slug": "roseselsa-cj20-x-aav",
+  "brand": "Roseselsa",
+  "model": "CJ20 x AAV",
+  "credit": "Photo: Roseselsa"
+ },
+ {
+  "slug": "yu9-que",
+  "brand": "Yu9",
+  "model": "Que",
+  "credit": "Photo: Yu9"
+ },
+ {
+  "slug": "hidizs-mp145-pro",
+  "brand": "Hidizs",
+  "model": "MP145 Pro",
+  "credit": "Photo: Hidizs"
+ },
+ {
+  "slug": "ziigaat-luna",
+  "brand": "ZiiGaat",
+  "model": "Luna",
+  "credit": "Photo: ZiiGaat"
+ },
+ {
+  "slug": "kefine-arnar",
+  "brand": "Kefine",
+  "model": "Arnar",
+  "credit": "Photo: Kefine"
+ },
+ {
+  "slug": "aful-explorer",
+  "brand": "Aful",
+  "model": "Explorer",
+  "credit": "Photo: Aful"
+ },
+ {
+  "slug": "epz-530",
+  "brand": "EPZ",
+  "model": "530",
+  "credit": "Photo: EPZ"
+ },
+ {
+  "slug": "ziigaat-horizon",
+  "brand": "ZiiGaat",
+  "model": "Horizon",
+  "credit": "Photo: ZiiGaat"
+ },
+ {
+  "slug": "epz-p40",
+  "brand": "EPZ",
+  "model": "P40",
+  "credit": "Photo: EPZ"
+ },
+ {
   "slug": "juzear-defiant-x-z-reviews",
   "brand": "Juzear",
   "model": "Defiant x Z Reviews",
   "credit": "Photo: Juzear"
  },
  {
-  "slug": "dunu-titan-x",
+  "slug": "ziigaat-x-jay-audio-seraphim",
+  "brand": "ZiiGaat",
+  "model": "x Jay Audio Seraphim",
+  "credit": "Photo: ZiiGaat"
+ },
+ {
+  "slug": "dunu-142",
   "brand": "Dunu",
-  "model": "Titan X",
+  "model": "142",
   "credit": "Photo: Dunu"
+ },
+ {
+  "slug": "moondrop-starfield-3",
+  "brand": "Moondrop",
+  "model": "Starfield 3",
+  "credit": "Photo: Moondrop"
+ },
+ {
+  "slug": "kefine-klean-sv",
+  "brand": "Kefine",
+  "model": "Klean SV",
+  "credit": "Photo: Kefine"
+ },
+ {
+  "slug": "ziigaat-crescent",
+  "brand": "ZiiGaat",
+  "model": "Crescent",
+  "credit": "Photo: ZiiGaat"
+ },
+ {
+  "slug": "kiwi-ears-aether",
+  "brand": "Kiwi Ears",
+  "model": "Aether",
+  "credit": "Photo: Kiwi Ears"
  },
  {
   "slug": "aful-performer5-2",
@@ -336,28 +510,58 @@
   "credit": "Photo: Aful"
  },
  {
+  "slug": "symphonium-meteor",
+  "brand": "Symphonium",
+  "model": "Meteor",
+  "credit": "Photo: Symphonium"
+ },
+ {
+  "slug": "7hz-x-crinacle-diablo",
+  "brand": "7Hz",
+  "model": "x Crinacle Diablo",
+  "credit": "Photo: 7Hz"
+ },
+ {
   "slug": "dunu-davinci",
   "brand": "Dunu",
   "model": "Davinci",
   "credit": "Photo: Dunu"
  },
  {
-  "slug": "bgvp-phantom",
-  "brand": "BGVP",
-  "model": "Phantom",
-  "credit": "Photo: BGVP"
+  "slug": "ziigaat-doscinco",
+  "brand": "ZiiGaat",
+  "model": "Doscinco",
+  "credit": "Photo: ZiiGaat"
  },
  {
-  "slug": "dunu-sa6-est",
+  "slug": "moondrop-meteor",
+  "brand": "Moondrop",
+  "model": "Meteor",
+  "credit": "Photo: Moondrop"
+ },
+ {
+  "slug": "dunu-titan-x",
   "brand": "Dunu",
-  "model": "SA6 EST",
+  "model": "Titan X",
   "credit": "Photo: Dunu"
  },
  {
-  "slug": "kinera-imperial-verdandi",
-  "brand": "Kinera",
-  "model": "Imperial Verdandi",
-  "credit": "Photo: Kinera"
+  "slug": "myer-sl224",
+  "brand": "MYER",
+  "model": "SL224",
+  "credit": "Photo: MYER"
+ },
+ {
+  "slug": "dunu-242",
+  "brand": "Dunu",
+  "model": "242",
+  "credit": "Photo: Dunu"
+ },
+ {
+  "slug": "punch-audio-portazo",
+  "brand": "Punch Audio",
+  "model": "Portazo",
+  "credit": "Photo: Punch Audio"
  },
  {
   "slug": "simgot-supermix",
@@ -366,87 +570,33 @@
   "credit": "Photo: Simgot"
  },
  {
-  "slug": "7hz-elua-ultra",
-  "brand": "7Hz",
-  "model": "Elua Ultra",
-  "credit": "Photo: 0xAudioVice"
- },
- {
-  "slug": "tangzu-zetian-wu-heyday",
-  "brand": "Tangzu",
-  "model": "Zetian Wu Heyday",
-  "credit": "Photo: Tangzu"
- },
- {
-  "slug": "elysian-pilgrim",
-  "brand": "Elysian",
-  "model": "Pilgrim",
-  "credit": "Photo: Elysian"
- },
- {
-  "slug": "dunu-sa6-mkii",
-  "brand": "Dunu",
-  "model": "SA6 MKII",
-  "credit": "Photo: Dunu"
- },
- {
-  "slug": "simgot-ea500lm",
-  "brand": "Simgot",
-  "model": "EA500LM",
-  "credit": "Photo: Simgot"
- },
- {
-  "slug": "aful-performer-8",
-  "brand": "Aful",
-  "model": "Performer 8",
-  "credit": "Photo: Aful"
- },
- {
-  "slug": "thieaudio-oracle-mkii",
-  "brand": "Thieaudio",
-  "model": "Oracle MKII",
-  "credit": "Photo: Thieaudio"
- },
- {
-  "slug": "sivga-que",
-  "brand": "Sivga",
-  "model": "Que",
-  "credit": "Photo: Sivga"
- },
- {
-  "slug": "cca-hydro",
-  "brand": "CCA",
-  "model": "HYDRO",
-  "credit": "Photo: CCA"
- },
- {
-  "slug": "truthear-hexa",
+  "slug": "truthear-pure",
   "brand": "Truthear",
-  "model": "Hexa",
+  "model": "Pure",
   "credit": "Photo: Truthear"
  },
  {
-  "slug": "kz-as24",
-  "brand": "KZ",
-  "model": "AS24",
-  "credit": "Photo: KZ"
+  "slug": "letshuoer-astralis",
+  "brand": "Letshuoer",
+  "model": "Astralis",
+  "credit": "Photo: Letshuoer"
  },
  {
-  "slug": "cca-xyrra",
-  "brand": "CCA",
-  "model": "Xyrra",
-  "credit": "Photo: CCA"
+  "slug": "dunu-kima-2",
+  "brand": "Dunu",
+  "model": "Kima 2",
+  "credit": "Photo: Dunu"
  },
  {
-  "slug": "qkz-hades",
-  "brand": "QKZ",
-  "model": "Hades",
-  "credit": "Photo: QKZ"
+  "slug": "epz-k9",
+  "brand": "EPZ",
+  "model": "K9",
+  "credit": "Photo: EPZ"
  },
  {
-  "slug": "cca-rhapsody",
-  "brand": "CCA",
-  "model": "Rhapsody",
-  "credit": "Photo: CCA"
+  "slug": "crinear-nightfall",
+  "brand": "CrinEar",
+  "model": "Nightfall",
+  "credit": "Photo: CrinEar"
  }
 ]
