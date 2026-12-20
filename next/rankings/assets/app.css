@@ -1111,3 +1111,15 @@ header.site nav.main a{white-space:nowrap}
 [data-theme=light] .sitegrid{--grid:#E9E4DC}
 body{position:relative}
 #app{position:relative;z-index:1}
+/* Position the header and content exactly like the home page: 1080px column, header 72px down (2026-12-20) */
+header.site{max-width:1080px;padding:90px 20px 18px;border-bottom:0}
+#app .wrap{max-width:1080px;padding-left:20px;padding-right:20px}
+@media(max-width:560px){header.site{padding:16px 14px 12px}#app .wrap{padding-left:16px;padding-right:16px}}
+header.site{gap:0}
+header.site nav.main{flex:1;gap:0;margin-left:24px}
+header.site nav.main a,header.site nav.main a[aria-current]{display:inline-flex;align-items:center;height:44px;padding:0 12px;font:600 15px/15px var(--sans);letter-spacing:.6px;color:var(--ink);background:none}
+header.site nav.main a:hover{background:var(--bg2)}
+header.site .logo .word{font-size:22px}
+@media(max-width:560px){header.site nav.main{margin-left:8px}header.site nav.main a{padding:0 8px;font-size:14px}}
+header.site .logo .tile,header.site .logo .word{letter-spacing:-.32px}
+@media(min-width:561px){header.site nav.main{margin-left:28px}}
