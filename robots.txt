@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /next/
 Sitemap: https://0xaudiovice.com/sitemap.xml
