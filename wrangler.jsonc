@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "0xaudiovice",
+  "main": "_worker.js",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/googlec908b5f8b7284b4a.html"]
+  }
+}
