@@ -20,7 +20,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 if(t.dataset.share!=null){share(t);return}
 if(t.dataset.close!=null){t.closest("dialog").close();return}
 if(t.dataset.used!=null){e.preventDefault();if(signedIn())return used();$("gate").showModal();ev("used_price_open",{item_id:t.dataset.used});return}
-if(t.hostname!==location.hostname)ev("click_outbound",{link_url:t.href,link_domain:t.hostname})});
+if(t.hostname!==location.hostname)ev("click_outbound",{link_url:t.href,link_domain:t.hostname,store:t.dataset.store,item_id:t.dataset.item})});
 document.addEventListener("submit",function(e){var f=e.target;if(!f.matches("[data-signin]"))return;e.preventDefault();var em=f.querySelector("[type=email]"),ms=f.parentNode.querySelector(".ms"),v=em.value.trim();
 if(f.company&&f.company.value)return;
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ms.textContent="Check that email address.";em.focus();return}
